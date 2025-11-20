@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Library System</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      width: 420px;
+      background: #161b22;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .title h2 {
+      color: #58a6ff;
+    }
+
+    .tabs {
+      display: flex;
+      background: #21262d;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      gap: 5px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 0;
+      cursor: pointer;
+      border-radius: 8px;
+      color: #8b949e;
+    }
+
+    .tab.active {
+      background: #30363d;
+      color: #fff;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #e6edf3;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #238636;
+      color: white;
+      border: none;
+      margin-top: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2ea043;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="title">
+    <h2>📚 Library System</h2>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="tabLogin">Login</div>
+    <div class="tab" id="tabRegister">Register</div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginSection" class="section active">
+    <input id="login_email" type="email" placeholder="Email">
+    <input id="login_password" type="password" placeholder="Password">
+
+    <select id="login_role">
+      <option value="student">Student</option>
+      <option value="faculty">Faculty</option>
+      <option value="librarian">Librarian</option>
+    </select>
+
+    <button onclick="handleLogin()">Login</button>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="registerSection" class="section">
+    <input id="reg_name" type="text" placeholder="Full Name">
+
+    <select id="reg_role">
+      <option value="student">Student</option>
+      <option value="faculty">Faculty</option>
+      <option value="librarian">Librarian</option>
+    </select>
+
+    <input id="reg_email" type="email" placeholder="Email">
+    <input id="reg_password" type="password" placeholder="Password">
+    <input id="reg_dept" type="text" placeholder="Department (Faculty only)">
+
+    <button onclick="handleRegister()">Create Account</button>
+  </div>
+
+</div>
+
+<!-- IMPORTANT: Load auth.js BEFORE everything else -->
+<script src="js/auth.js"></script>
+
+<script>
+// TAB SWITCHING
+const tabLogin = document.getElementById("tabLogin");
+const tabRegister = document.getElementById("tabRegister");
+const loginSection = document.getElementById("loginSection");
+const registerSection = document.getElementById("registerSection");
+
+tabLogin.onclick = () => {
+  tabLogin.classList.add("active");
+  tabRegister.classList.remove("active");
+  loginSection.classList.add("active");
+  registerSection.classList.remove("active");
+};
+
+tabRegister.onclick = () => {
+  tabRegister.classList.add("active");
+  tabLogin.classList.remove("active");
+  registerSection.classList.add("active");
+  loginSection.classList.remove("active");
+};
+
+// LOGIN
+async function handleLogin() {
+  const email = document.getElementById("login_email").value.trim();
+  const password = document.getElementById("login_password").value.trim();
+  const role = document.getElementById("login_role").value;
+
+  if (!email || !password) {
+    alert("Enter email & password");
+    return;
+  }
+
+  const { ok, data } = await postData("/login", { role, email, password });
+
+  if (ok) {
+    saveUser(role, data.user);
+    alert("Login successful!");
+
+    if (role === "student") location.href = "student.html";
+    if (role === "librarian") location.href = "librarian.html";
+    if (role === "faculty") location.href = "faculty.html";
+  } else {
+    alert(data.error);
+  }
+}
+
+// REGISTER
+async function handleRegister() {
+  const role = document.getElementById("reg_role").value;
+  const name = document.getElementById("reg_name").value.trim();
+  const email = document.getElementById("reg_email").value.trim();
+  const password = document.getElementById("reg_password").value.trim();
+  const department = document.getElementById("reg_dept").value.trim();
+
+  if (!name || !email || !password) {
+    alert("Fill all required fields");
+    return;
+  }
+
+  const payload = {
+    role,
+    name,
+    email,
+    password,
+    department: role === "faculty" ? department : ""
+  };
+
+  const { ok, data } = await postData("/register", payload);
+
+  if (ok) {
+    alert("Account created successfully!");
+    tabLogin.click();
+  } else {
+    alert(data.error);
+  }
+}
+</script>
+
+</body>
+</html>

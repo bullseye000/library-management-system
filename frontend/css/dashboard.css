@@ -1,0 +1,82 @@
+/* TRANSPARENT DARK THEME FOR ALL DASHBOARDS */
+
+body {
+    background: linear-gradient(180deg, #0a0f13 0%, #0b1118 100%);
+    color: #e6edf3;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 18px;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+}
+
+.section {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+h2, h3 {
+    margin: 0 0 12px 0;
+}
+
+.item {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+button {
+    background: #238636;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #2ea043;
+}
+
+.smallbtn {
+    background: #0069d9;
+}
+
+.smallbtn:hover {
+    background: #0a84ff;
+}
+
+.logout {
+    background: #e74c3c !important;
+}
+
+.logout:hover {
+    background: #ff5e4d !important;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    padding: 8px;
+    border-radius: 10px;
+    color: white;
+}

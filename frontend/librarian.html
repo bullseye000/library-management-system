@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Librarian Dashboard</title>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <style>
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    /* Accordion style */
+    .accordion {
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .accordion:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .flexrow {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 180px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="topbar">
+    <h2>📘 Librarian Dashboard</h2>
+    <button class="logout" onclick="logout('librarian')">Logout</button>
+  </div>
+
+
+  <!-- REQUESTS -->
+  <div class="accordion" onclick="toggleSection('requestsBox')">
+      <h3>📨 Student Book Requests</h3>
+  </div>
+  <div id="requestsBox" class="accordion-content">
+      <div id="requests"></div>
+  </div>
+
+
+  <!-- BORROWS -->
+  <div class="accordion" onclick="toggleSection('borrowsBox')">
+      <h3>📅 Borrowed Books (Set Due Date)</h3>
+  </div>
+  <div id="borrowsBox" class="accordion-content">
+      <div id="borrows"></div>
+  </div>
+
+
+  <!-- ADD BOOK -->
+  <div class="accordion" onclick="toggleSection('addBooksBox')">
+      <h3>➕ Add New Book</h3>
+  </div>
+  <div id="addBooksBox" class="accordion-content">
+      <div class="flexrow">
+        <input id="b_title" placeholder="Title">
+        <input id="b_author" placeholder="Author">
+        <input id="b_total" type="number" placeholder="Total Copies">
+        <button onclick="addBook()" class="smallbtn">Add Book</button>
+      </div>
+  </div>
+
+
+  <!-- ALL BOOKS -->
+  <div class="accordion" onclick="toggleSection('booksBox')">
+      <h3>📚 All Books</h3>
+  </div>
+  <div id="booksBox" class="accordion-content">
+      <div id="books"></div>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/librarian.js"></script>
+
+<script>
+function toggleSection(id) {
+    const box = document.getElementById(id);
+
+    if (box.style.display === "block") {
+        box.style.display = "none";
+    } else {
+        box.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Faculty Dashboard</title>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <style>
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .accordion {
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .accordion:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 15px;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="topbar">
+    <h2>🎓 Faculty Dashboard</h2>
+    <button class="logout" onclick="logout('faculty')">Logout</button>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="accordion" onclick="toggleSection('profileBox')">
+    <h3>👤 Profile</h3>
+  </div>
+  <div id="profileBox" class="accordion-content">
+    <div id="profile"></div>
+  </div>
+
+  <!-- SEARCH BOOKS -->
+  <div class="accordion" onclick="toggleSection('booksBox')">
+    <h3>📚 Search Books</h3>
+  </div>
+  <div id="booksBox" class="accordion-content">
+    <input id="searchInput" type="text" placeholder="Search title or author..." oninput="searchBooks()">
+    <div id="bookResults"></div>
+  </div>
+
+  <!-- MY REQUESTS -->
+  <div class="accordion" onclick="toggleSection('myRequestsBox')">
+    <h3>📨 My Requests</h3>
+  </div>
+  <div id="myRequestsBox" class="accordion-content">
+    <div id="myRequests"></div>
+  </div>
+
+  <!-- MY BORROWS -->
+  <div class="accordion" onclick="toggleSection('myBorrowsBox')">
+    <h3>📘 My Borrowed Books</h3>
+  </div>
+  <div id="myBorrowsBox" class="accordion-content">
+    <div id="myBorrows"></div>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/faculty.js"></script>
+
+<script>
+function toggleSection(id) {
+    const box = document.getElementById(id);
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

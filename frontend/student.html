@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        /* MENU DROPDOWN */
+
+        .topmenu {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            z-index: 999;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 16px;
+            border-radius: 10px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            width: 190px;
+            background: rgba(0,0,0,0.75);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px;
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .logout-item {
+            background: #c0392b;
+            text-align: center;
+        }
+
+        /* Accordion */
+        .accordion {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .accordion:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 15px;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MENU DROPDOWN -->
+<div class="topmenu">
+    <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+
+    <div id="menuDropdown" class="dropdown-menu">
+        <a onclick="toggleSection('booksBox')">📚 Available Books</a>
+        <a onclick="toggleSection('requestsBox')">📨 My Requests</a>
+        <a onclick="toggleSection('borrowsBox')">📘 My Borrowed Books</a>
+        <a onclick="toggleSection('finesBox')">💰 My Fines</a>
+        <a class="logout-item" onclick="logout('student')">🚪 Logout</a>
+    </div>
+</div>
+
+
+<div class="container">
+
+    <h2>Student Dashboard</h2>
+
+    <!-- AVAILABLE BOOKS -->
+    <div class="accordion" onclick="toggleSection('booksBox')">
+        <h3>📚 Available Books</h3>
+    </div>
+    <div id="booksBox" class="accordion-content">
+        <div id="books"></div>
+    </div>
+
+
+    <!-- MY REQUESTS -->
+    <div class="accordion" onclick="toggleSection('requestsBox')">
+        <h3>📨 My Requests</h3>
+    </div>
+    <div id="requestsBox" class="accordion-content">
+        <div id="requests"></div>
+    </div>
+
+
+    <!-- MY BORROWS -->
+    <div class="accordion" onclick="toggleSection('borrowsBox')">
+        <h3>📘 My Borrowed Books</h3>
+    </div>
+    <div id="borrowsBox" class="accordion-content">
+        <div id="borrows"></div>
+    </div>
+
+
+    <!-- MY FINES -->
+    <div class="accordion" onclick="toggleSection('finesBox')">
+        <h3>💰 My Fines</h3>
+    </div>
+    <div id="finesBox" class="accordion-content">
+        <div id="fines"></div>
+    </div>
+
+</div>
+
+
+<script src="js/auth.js"></script>
+<script src="js/student.js"></script>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menuDropdown");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// Close menu when clicking outside
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("menuDropdown");
+    const btn = document.querySelector(".menu-btn");
+
+    if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.style.display = "none";
+    }
+});
+
+// Accordion toggle
+function toggleSection(id) {
+    const box = document.getElementById(id);
+
+    // CLICK → CLOSE
+    if (box.style.display === "block") {
+        box.style.display = "none";
+        return;
+    }
+
+    // Auto-close other dropdowns
+    const all = document.querySelectorAll(".accordion-content");
+    all.forEach(sec => sec.style.display = "none");
+
+    // CLICK → OPEN
+    box.style.display = "block";
+}
+</script>
+
+</body>
+</html>
